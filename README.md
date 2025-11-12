@@ -4,25 +4,25 @@
 1) Адрес сети 192.167.38.54/13
 
 - ```192.160.0.0```<br>
-    ![alt text](../images/1.png)
+    ![alt text](/images/1.png)
 
 2) Перевод маски 255.255.255.0 в префиксную и двоичную запись, /15 в обычную и двоичную, 11111111.11111111.11111111.11110000 в обычную и префиксную
 
 - ```255.255.255.0 - префиксная: /24```<br>
 - ```255.255.255.0 - двоичная: 11111111.11111111.11111111.00000000```<br>
-    ![alt text](../images/2.png)
+    ![alt text](/images/2.png)
 
 - ```/15 - обычная 255.254.0.0, двоичная: 11111111.11111110.00000000.00000000```<br>
-    ![alt text](../images/3.png)
+    ![alt text](/images/3.png)
 
 - ```11111111.11111111.11111111.11110000 - префиксная (по кол-ву единиц: 8*3=24+4 =28): /28```<br>
 - ```11111111.11111111.11111111.11110000 - обычная: 255.255.255.240```<br>
-    ![alt text](../images/4.png)
+    ![alt text](/images/4.png)
 
 3) Минимальный и максимальный хост в сети 12.167.38.4 при масках: /8, 11111111.11111111.00000000.00000000, 255.255.254.0 и /4
 
 - ```Минимальный и максимальный хосты при заданных масках указаны на скриншоте```<br>
-    ![alt text](../images/5.png)
+    ![alt text](/images/5.png)
 
 1.2. localhost
 
@@ -33,10 +33,10 @@
 
 - проверим 2-мя способами:
 - ```Пропингуем адреса отправив по 1 пакету - в первом случае пакет потерян во втором - получен ```<br>
-    ![alt text](../images/6.png)
+    ![alt text](/images/6.png)
 
 - ```Посмотрим маршрут пакета к IP адресу: в первом случае linux отправил через lo - loopback, во втором не справился и отправил через сетевую карту ```<br>
-    ![alt text](../images/7.png)
+    ![alt text](/images/7.png)
 
 1.3. Диапазоны и сегменты сетей
 
@@ -68,7 +68,7 @@
 
 - Если сеть 10.10.0.0/18 - то диапазон  10.10.0.1 - 10.10.63.255**, хосты: 10.10.0.1 – 10.10.63.254
 - ```Проверим чере ipcalc```<br>
-    ![alt text](../images/8.png)
+    ![alt text](/images/8.png)
 Тогда: 
   - `10.0.0.1` — нет 
   - `10.10.0.2` — да  
@@ -88,8 +88,8 @@
 2) С помощью команды ip a посмотри существующие сетевые интерфейсы.
 
 - ```вывод команды ip a на каждой ВМ```<br>
-    ![alt text](../images/9.png)
-    ![alt text](../images/10.png)
+    ![alt text](/images/9.png)
+    ![alt text](/images/10.png)
 
 
 3) Опиши сетевой интерфейс, соответствующий внутренней сети, на обеих машинах и задай следующие адреса и маски: ws1 — 192.168.100.10, маска /16, ws2 — 172.24.116.8, маска /12.
@@ -108,20 +108,20 @@
 
 - Теперь при выводе `ip a` на каждой ВМ 3 вида сетей - lo, enp0s8 - NAT, enp0s9 - внутренняя
 - ```вывод команды ip a на каждой ВМ после изменений```<br>
-    ![alt text](../images/11.png)
-    ![alt text](../images/12.png)
+    ![alt text](/images/11.png)
+    ![alt text](/images/12.png)
 
 - Теперь опишем сетевой интерфейс
 
 - ```Конфиг файлы ws1, ws2 для сетей enp0s8 - оставляет DHCP - автоматическое определение, для enp0s9 вписываем адрес вручную```<br>
-    ![alt text](../images/13.png)
-    ![alt text](../images/14.png)
+    ![alt text](/images/13.png)
+    ![alt text](/images/14.png)
 
 4) Выполни команду netplan apply для перезапуска сервиса сети.
 
 - ```sudo netplan apply в каждой ВМ```<br>
-    ![alt text](../images/15.png)
-    ![alt text](../images/16.png)
+    ![alt text](/images/15.png)
+    ![alt text](/images/16.png)
 
 2.1. Добавление статического маршрута вручную
 
@@ -130,8 +130,8 @@
 2) Пропингуй соединение между машинами.
 
 - ```команды для стат. маршрута и пинг```<br>
-    ![alt text](../images/17.png)
-    ![alt text](../images/18.png)
+    ![alt text](/images/17.png)
+    ![alt text](/images/18.png)
 
 2.2. Добавление статического маршрута с сохранением
 
@@ -145,8 +145,8 @@
 - Нам нужен `scope: link` - чтобы маршруторизатор не исказ шлюз для соединения (с помощью синтаксиса `via`), а подключался напрямую - ведь обе ВМ в одной виртуальной сети.
 
 - ```синтаксис конфиг файлов```<br>
-    ![alt text](../images/19.png)
-    ![alt text](../images/20.png)
+    ![alt text](/images/19.png)
+    ![alt text](/images/20.png)
 
 4) Пропингуй соединение между машинами.
 
@@ -154,8 +154,8 @@
 - Пингуем повторно
 
 - ```Соединение работает```<br>
-    ![alt text](../images/21.png)
-    ![alt text](../images/22.png)
+    ![alt text](/images/21.png)
+    ![alt text](/images/22.png)
 
 
 ## Part 3. Утилита iperf3
@@ -204,8 +204,8 @@ FYI:
  • -P 4 — параллельные потоки (реалистичнее нагружает).
 
 - ```Скорость соединения ws1 Клиент - направляет ws2 Сервер - принимает```<br>
-    ![alt text](../images/23.png)
-    ![alt text](../images/24.png)
+    ![alt text](/images/23.png)
+    ![alt text](/images/24.png)
 
 - Обратное направление (Reverse)
 
@@ -214,24 +214,24 @@ FYI:
 - Флаг -R меняет направление (сервер шлёт, клиент принимает).
 
 - ```Скорость соединения ws2 Сервер - направляет ws1 Клиент - принимает```<br>
-    ![alt text](../images/25.png)
-    ![alt text](../images/26.png)
+    ![alt text](/images/25.png)
+    ![alt text](/images/26.png)
 
 - Чтобы убедиться что проверяем enp0s9 - запускаем любой вариант с флагом `| less`
 - ```Соединение local между ВМ```<br>
-    ![alt text](../images/27.png)
+    ![alt text](/images/27.png)
 
 ## Part 4. Сетевой экран
 
 ## 4.1. Утилита iptables
 
 - ```Описание правил в файлах ws1 / ws2```<br>
-    ![alt text](../images/28.png)
-    ![alt text](../images/29.png)
+    ![alt text](/images/28.png)
+    ![alt text](/images/29.png)
 
 - ```Выдаем права и запускаем файлы```<br>
-    ![alt text](../images/30.png)
-    ![alt text](../images/31.png)
+    ![alt text](/images/30.png)
+    ![alt text](/images/31.png)
 
 ws1 (deny → allow): в итоге ping разрешён, потому что последнее правило — ACCEPT.
  • ws2 (allow → deny): в итоге ping запрещён, потому что последнее правило — DROP.
@@ -241,8 +241,8 @@ ws1 (deny → allow): в итоге ping разрешён, потому что �
 ## 4.2. Утилита nmap
 
 - ```ping & nmap```<br>
-    ![alt text](../images/32.png)
-    ![alt text](../images/33.png)
+    ![alt text](/images/32.png)
+    ![alt text](/images/33.png)
 
 Подними пять виртуальных машин (3 рабочие станции (ws11, ws21, ws22) и 2 роутера (r1, r2)).
 
@@ -252,7 +252,7 @@ ws1 (deny → allow): в итоге ping разрешён, потому что �
 - Чтобы не менять ПО для вирутализации - создадим сети вручную и опишем их диапазоны, маски.
 
 - ```Настройки 3 сетей```<br>
-    ![alt text](../images/34.png)
+    ![alt text](/images/34.png)
 
 - Далее временно отключим Адаптер 1 - отвечающий за NAT соединение на всех ВМ
 - На Адаптерах 2 (2 и 3 для роутеров) - сажаем все 5 ВМ на созданные локальные сети
@@ -266,7 +266,7 @@ ws1 (deny → allow): в итоге ping разрешён, потому что �
 
 - Теперь, когда ресурсов каждой ВМ выделено меньше - машины запускаются и перезапускаются даже при активных других ВМ
 - ```Все 5 ВМ работают одновременно```<br>
-    ![alt text](../images/35.png)
+    ![alt text](/images/35.png)
 
 Настрой конфигурации машин в etc/netplan/00-installer-config.yaml согласно сети на рисунке.
 
@@ -280,72 +280,72 @@ ws1 (deny → allow): в итоге ping разрешён, потому что �
 - Сейчас у нас доступна одна сеть enp0s8 - закомментим части кода используемые ранее
 - Опишем ее в рамках локальной сети - укажем пусть к роутеру 1
 - ```Конфиг файл ws11```<br>
-    ![alt text](../images/36.png)
+    ![alt text](/images/36.png)
 
 - переходим к r1
 - ```здесь доступно 2 сети как и должно быть у роутера```<br>
-    ![alt text](../images/37.png)
+    ![alt text](/images/37.png)
 
 - ```Конфиг файл r1```<br>
-    ![alt text](../images/38.png)
+    ![alt text](/images/38.png)
 
 - переходим к r2
 - ```здесь также доступно 2 сети как и должно быть у роутера```<br>
-    ![alt text](../images/39.png)
+    ![alt text](/images/39.png)
 
 - ```Конфиг файл r2```<br>
-    ![alt text](../images/40.png)
+    ![alt text](/images/40.png)
 
 - переходим к ws21
 - ```убедимся что доступна 1 сеть```<br>
-    ![alt text](../images/41.png)
+    ![alt text](/images/41.png)
 
 - ```Конфиг файл ws21```<br>
-    ![alt text](../images/42.png)
+    ![alt text](/images/42.png)
 
 - наконец к ws22
 - ```убедимся что доступна 1 сеть```<br>
-    ![alt text](../images/43.png)
+    ![alt text](/images/43.png)
 
 - ```Конфиг файл ws21```<br>
-    ![alt text](../images/44.png)
+    ![alt text](/images/44.png)
 
 Перезапусти сервис сети. Если ошибок нет, командой ip -4 a проверь, что адрес машины задан верно. Также пропингуй ws22 с ws21. Аналогично пропингуй r1 с ws11.
 
 - На всех машинах `sudo netplan apply`
 
 - ```Адреса видны на всех ВМ```<br>
-    ![alt text](../images/45.png)
-    ![alt text](../images/46.png)
-    ![alt text](../images/47.png)
-    ![alt text](../images/48.png)
-    ![alt text](../images/49.png)
+    ![alt text](/images/45.png)
+    ![alt text](/images/46.png)
+    ![alt text](/images/47.png)
+    ![alt text](/images/48.png)
+    ![alt text](/images/49.png)
 
 - Теперь пингуем:
 
 - ```ws21 - ws22 - утечки пакетов нет```<br>
-    ![alt text](../images/50.png)
+    ![alt text](/images/50.png)
 
 - ```ws11 - r1 - утечки пакетов нет```<br>
-    ![alt text](../images/51.png)
+    ![alt text](/images/51.png)
 
 
 ## 5.2. Включение переадресации IP-адресов
 
 - ```sysctl -w net.ipv4.ip_forward=1 на r1/r2```<br>
-    ![alt text](../images/52.png)
-    ![alt text](../images/53.png)
+    ![alt text](/images/52.png)
+    ![alt text](/images/53.png)
 
 - ```net.ipv4.ip_forward=1 в /etc/sysctl.conf на r1/r2```<br>
-    ![alt text](../images/54.png)
-    ![alt text](../images/55.png)
+    ![alt text](/images/54.png)
+    ![alt text](/images/55.png)
 
 ## 5.3. Установка маршрута по умолчанию
 
 - ```Маршруты на рабочих станциях```<br>
-    ![alt text](../images/56.png)
-    ![alt text](../images/57.png)
-    ![alt text](../images/58.png)
+    ![alt text](/images/56.png)
+    ![alt text](/images/57.png)
+    ![alt text](/images/58.png)
 
 Настрой маршрут по умолчанию (шлюз) для рабочих станций. Для этого добавь default перед IP-роутера в файле конфигураций.
 - Маршруты на рабочих станциях - уже настроены
@@ -353,15 +353,15 @@ ws1 (deny → allow): в итоге ping разрешён, потому что �
 - Делаем не через gateway - т.к роутеры и есть шлюзы
 
 - ```Маршруты на роутерах+принимаем netplan```<br>
-    ![alt text](../images/59.png)
-    ![alt text](../images/60.png)
+    ![alt text](/images/59.png)
+    ![alt text](/images/60.png)
 
 Пропингуй с ws11 роутер r2 и покажи на r2, что пинг доходит. Для этого используй команду:
 tcpdump -tn -i eth0
 
 - ```Пинг+r2 ловит пакеты```<br>
-    ![alt text](../images/61.png)
-    ![alt text](../images/62.png)
+    ![alt text](/images/61.png)
+    ![alt text](/images/62.png)
 
 ## 5.4. Добавление статических маршрутов
 
@@ -372,19 +372,19 @@ tcpdump -tn -i eth0
   via: 10.100.0.12
 
 - ```Маршруты статические```<br>
-    ![alt text](../images/63.png)
-    ![alt text](../images/64.png)
+    ![alt text](/images/63.png)
+    ![alt text](/images/64.png)
 
 
 Вызови ip r и покажи таблицы с маршрутами на обоих роутерах. Пример таблицы на r1:
 
 - ```ip r на роутерах```<br>
-    ![alt text](../images/65.png)
-    ![alt text](../images/66.png)
+    ![alt text](/images/65.png)
+    ![alt text](/images/66.png)
 
 
 - ```ip r list 10.10.0.0/[маска сети] и ip r list 0.0.0.0/0```<br>
-    ![alt text](../images/67.png)
+    ![alt text](/images/67.png)
 
 - Объяснение:
 - Маршрутизатор выбирает маршрут по правилу longest prefix match (“наиболее специфичный префикс”):
@@ -396,8 +396,8 @@ tcpdump -tn -i eth0
 ## 5.5. Построение списка маршрутизаторов
 
 - ```tracerout на ws11 до ws21 и дамп на r1```<br>
-    ![alt text](../images/68.png)
-    ![alt text](../images/69.png)
+    ![alt text](/images/68.png)
+    ![alt text](/images/69.png)
 
 traceroute строит путь пошагово:
  1. Отправляет ICMP Echo Request (или UDP-пакеты) с TTL=1.
@@ -414,8 +414,8 @@ traceroute строит путь пошагово:
 В отчёт помести скрин с вызовом и выводом использованных команд.
 
 - ```пинг несуществующего IP с перехватом на r1```<br>
-    ![alt text](../images/70.png)
-    ![alt text](../images/71.png)
+    ![alt text](/images/70.png)
+    ![alt text](/images/71.png)
 
 ## Part 6. Динамическая настройка IP с помощью DHCP
 
@@ -424,26 +424,26 @@ traceroute строит путь пошагово:
 1) Укажи адрес маршрутизатора по умолчанию, DNS-сервер и адрес внутренней сети. Пример файла для r2:
 
 - ```указать адрес маршрутизатора по-умолчанию, DNS-сервер и адрес внутренней сети. r2:```<br>
-    ![alt text](../images/72.png)
+    ![alt text](/images/72.png)
 
 - Также нам необходимо указать конкретный интерфейс DHCP - enp0s9 - для сети r2-ws21/22
 
 - Так как когда ты устанавливаешь службу isc-dhcp-server, она по умолчанию не знает, на каком сетевом интерфейсе должна слушать DHCP-запросы.
 
 - ```sudo nano /etc/default/isc-dhcp-server```<br>
-    ![alt text](../images/73.png)
+    ![alt text](/images/73.png)
 
 2) В файле resolv.conf пропиши nameserver 8.8.8.8.
 
 - • В Ubuntu 20.04 DNS обычно обслуживает systemd-resolved. В этом режиме /etc/resolv.conf — это динамический файл/симлинк, где стоит nameserver 127.0.0.53 (локальный stub-резолвер). Реальные DNS-серверы задаются не здесь, а через netplan/DHCP или в /etc/systemd/resolved.conf
 
 - ```содержимое файла resolv.conf```<br>
-    ![alt text](../images/74.png)
+    ![alt text](/images/74.png)
 
 - Идем в `/etc/systemd/resolved.conf`
 
 - ```содержимое файла resolved.conf```<br>
-    ![alt text](../images/75.png)
+    ![alt text](/images/75.png)
 
 # Что такое `/etc/resolv.conf`
 
@@ -479,27 +479,27 @@ traceroute строит путь пошагово:
 # Перезагрузи службу DHCP командой systemctl restart isc-dhcp-server. Машину ws21 перезагрузи при помощи reboot и через ip a покажи, что она получила адрес. Также пропингуй ws22 с ws21.
 
 - ```перезапускаем службу и смотрим статус```<br>
-    ![alt text](../images/76.png)
+    ![alt text](/images/76.png)
 
 В отчёт помести скрины с вызовом и выводом использованных команд.
 
 - Перезапускаем ws21 - выводим `ip a`
 
 - ```ip остался прежним - по утилите сейчас сложно понять, выдан ли адрес dhcp сервером```<br>
-    ![alt text](../images/77.png)
+    ![alt text](/images/77.png)
 
 - для этого необходимо изменить netplan ws21
 
 - ```включаем dhcp```<br>
-    ![alt text](../images/78.png)
+    ![alt text](/images/78.png)
 
 - ```перезапустим и выведем ip a еще раз, теперь статический ip сменился на выданный dhcp - новый адрес 10.20.0.3```<br>
-    ![alt text](../images/79.png)
+    ![alt text](/images/79.png)
 
 - Также в подтверждение работы DHCP сервера - мы видим `valid life time` адреса - в секундах
 
 - ```пингуем с ws22 по новому адресу ws21 - 10.20.0.3```<br>
-    ![alt text](../images/80.png)
+    ![alt text](/images/80.png)
 
 # Укажи MAC-адрес у ws11, для этого в etc/netplan/00-installer-config.yaml надо добавить строки: macaddress: 10:10:10:10:10:BA, dhcp4: true.
 
@@ -507,26 +507,26 @@ traceroute строит путь пошагово:
 - `sudo apt install isc-dhcp-server -y`
 
 - ```netplan ws11 обновленный```<br>
-    ![alt text](../images/81.png)
+    ![alt text](/images/81.png)
 
 Для r1 настрой аналогично r2, но сделай выдачу адресов с жесткой привязкой к MAC-адресу (ws11). Проведи аналогичные тесты.
 
 - ```r1 - dhcpd.conf - адрес будет выдаваться DHCP но всегда один и тот же - жесткая привязка на 10.10.0.2```<br>
-    ![alt text](../images/82.png)
+    ![alt text](/images/82.png)
 
 - Также намеренно указываем больший размер сети - вне диапазона нашей привязки. Так - другим ВМ должен будет выдаваться адрес с 10.10.0.5 а ws11 должна получить 10.10.0.2
 
 - ```Указываем r1 в какой сети применять dhcp - сеть с ws11```<br>
-    ![alt text](../images/83.png)
+    ![alt text](/images/83.png)
 
 - ```Предварительно посмотрим настройку ip a на ws11 - уже есть DHCP, но выдан адрес 10.10.0.3```<br>
-    ![alt text](../images/84.png)
+    ![alt text](/images/84.png)
 
 - ```Теперь перезапустим и проверим статус DHCP - работает```<br>
-    ![alt text](../images/85.png)
+    ![alt text](/images/85.png)
 
 - ```Смотрим ip для ws11 после обновления и перезапуска - адрес получен, как и указано в настройках DHCP 10.10.0.2 - при этом указан lifie time адреса - значит выдан DHCP```<br>
-    ![alt text](../images/86.png)
+    ![alt text](/images/86.png)
 
 - Описание:
 - Если адрес DHCP остался старый, либо задвоился можно запросить новый для ws11
@@ -537,26 +537,26 @@ sudo rm -f /var/lib/dhcp/dhclient*.leases  # удалить локальные �
 sudo dhclient -v enp0s8                    # запросим новый лиз
 
 - ```Пример с перезапуском и запросом нового ip адреса```<br>
-    ![alt text](../images/87.png)
+    ![alt text](/images/87.png)
 
 # Запроси с ws21 обновление IP-адреса.
 
 - ```Смотрим текущий IP для сравнения + опции выше. IP сменился с 3 на 4```<br>
-    ![alt text](../images/88.png)
+    ![alt text](/images/88.png)
 
 ## Part 7. NAT
 
 # В файле /etc/apache2/ports.conf на ws22 и r1 измени строку Listen 80 на Listen 0.0.0.0:80, то есть сделай сервер Apache2 общедоступным.
 
 - ```Измененные конфиг файлы apache2```<br>
-    ![alt text](../images/89.png)
-    ![alt text](../images/90.png)
+    ![alt text](/images/89.png)
+    ![alt text](/images/90.png)
 
 # Запусти веб-сервер Apache командой service apache2 start на ws22 и r1.
 
 - ```Запускаем сервер apache2```<br>
-    ![alt text](../images/91.png)
-    ![alt text](../images/92.png)
+    ![alt text](/images/91.png)
+    ![alt text](/images/92.png)
 
 # Добавь в фаервол, созданный по аналогии с фаерволом из Части 4, на r2 следующие правила:
 
@@ -567,36 +567,36 @@ sudo dhclient -v enp0s8                    # запросим новый лиз
 3) Отбрасывать все маршрутизируемые пакеты — iptables --policy FORWARD DROP.
 
 - ```sudo nano /etc/firewall_nat.sh```<br>
-    ![alt text](../images/93.png)
+    ![alt text](/images/93.png)
 
 # Запусти файл также, как в Части 4.
 
 - ```Сделали файл исполняемым```<br>
-    ![alt text](../images/94.png)
+    ![alt text](/images/94.png)
 
 # Проверь соединение между ws22 и r1 командой ping.
 При запуске файла с этими правилами, ws22 не должна «пинговаться» с r1.
 
 - ```ws22 не пингуется с r1```<br>
-    ![alt text](../images/95.png)
+    ![alt text](/images/95.png)
 
 Добавь в файл ещё одно правило:
 
 4) Разрешить маршрутизацию всех пакетов протокола ICMP.
 
 - ```Добавили правило```<br>
-    ![alt text](../images/96.png)
+    ![alt text](/images/96.png)
 
 # Запусти файл также, как в Части 4.
 
 - ```Перезапускаем файл```<br>
-    ![alt text](../images/97.png)
+    ![alt text](/images/97.png)
 
 # Проверь соединение между ws22 и r1 командой ping.
 # При запуске файла с этими правилами, ws22 должна «пинговаться» с r1.
 
 - ```Теперь пингуется```<br>
-    ![alt text](../images/98.png)
+    ![alt text](/images/98.png)
 
 В отчёт помести скрины с вызовом и выводом использованной команды.
 
@@ -612,12 +612,12 @@ sudo dhclient -v enp0s8                    # запросим новый лиз
 В отчёт помести скрин с содержанием изменённого файла.
 
 - ```Измененный файл с правилами```<br>
-    ![alt text](../images/99.png)
+    ![alt text](/images/99.png)
 
 # Запусти файл также, как в Части 4.
 
 - ```Измененный файл с правилами```<br>
-    ![alt text](../images/100.png)
+    ![alt text](/images/100.png)
 
 ```
 #!/bin/bash
@@ -649,33 +649,33 @@ telnet [адрес] [порт]
 # Проверь соединение по TCP для DNAT: для этого с r1 подключиться к серверу Apache на ws22 командой telnet (обращаться по адресу r2 и порту 8080).
 
 - ```SNAT & DNAT```<br>
-    ![alt text](../images/101.png)
-    ![alt text](../images/102.png)
+    ![alt text](/images/101.png)
+    ![alt text](/images/102.png)
 
 ## Part 8. Дополнительно. Знакомство с SSH Tunnels
 
 # Запусти на r2 фаервол с правилами из Части 7.
 
 - ```Отрабатываем фаервол из части 7```<br>
-    ![alt text](../images/103.png)
-    ![alt text](../images/104.png)
+    ![alt text](/images/103.png)
+    ![alt text](/images/104.png)
 
 # Запусти веб-сервер Apache на ws22 только на localhost (то есть в файле /etc/apache2/ports.conf измени строку Listen 80 на Listen localhost:80).
 
 - ```Измененный конфиг файл ws22```<br>
-    ![alt text](../images/105.png)
+    ![alt text](/images/105.png)
 
 - ```ws22 слушает только на localhost```<br>
-    ![alt text](../images/106.png)
+    ![alt text](/images/106.png)
 
 # Воспользуйся Local TCP forwarding с ws21 до ws22, чтобы получить доступ к веб-серверу на ws22 с ws21.
 
 - ```Получили доступ к ВМ22 по ssh ключу```<br>
-    ![alt text](../images/107.png)
-    ![alt text](../images/108.png)
+    ![alt text](/images/107.png)
+    ![alt text](/images/108.png)
 
 - ```Пришлось указать явно порт, используемый ssh сервисом```<br>
-    ![alt text](../images/109.png)
+    ![alt text](/images/109.png)
 
 # Воспользуйся Remote TCP forwarding c ws11 до ws22, чтобы получить доступ к веб-серверу на ws22 с ws11.
 
@@ -683,4 +683,4 @@ telnet [адрес] [порт]
 telnet 127.0.0.1 [локальный порт]
 
 - ```Проверяем через 2 терминал```<br>
-    ![alt text](../images/110.png)
+    ![alt text](/images/110.png)
